@@ -59,7 +59,7 @@
   "dependencies": {
     "@francesc/basic-midi-player-js": "^3.0.2",
     "@xmldom/xmldom": "^0.9.12",
-    "jquery": "^4.0.0",
+    "jquery": "^4.1.0",
     "jsdom": "^31.0.1",
     "jszip": "^3.10.2",
     "jszip-utils": "0.1.0"
