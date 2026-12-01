@@ -1146,7 +1146,7 @@ export function getRootHead(el) {
 export function appendStyleAtHead(css, ps) {
   const root = getRootHead(ps && ps.$topDiv ? ps.$topDiv[0] : null);
   const style = document.createElement('style');
-  style.type = 'text/css';
+  // style.type = 'text/css';
   style.appendChild(document.createTextNode(css));
   return root.appendChild(style);
 };

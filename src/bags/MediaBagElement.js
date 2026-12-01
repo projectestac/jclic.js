@@ -269,7 +269,7 @@ export class MediaBagElement {
       this.getFullPathPromise()
         .then(fullPath => {
           let format, css;
-          const crossOrigin = ps.options.crossOrigin || null;
+          const crossOrigin = ps?.options?.crossOrigin || null;
           switch (this.type) {
             case 'font':
               format = this.ext === 'ttf' ? 'truetype' : this.ext === 'otf' ? 'embedded-opentype' : this.ext;
