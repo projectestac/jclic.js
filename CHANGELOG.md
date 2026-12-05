@@ -12,6 +12,7 @@
 - Avoid direct call to `getCSS` in `ActiveBagContent` objects without defined `style`.
 - The `description` field of activities is now included in JSON exports.
 - Always check for 'null' before complex `Object` operations.
+- Remove unnecessary border in ActiveBox hosted components intended to house animated GIFs
 
 ### v2.3.2 (2026-10-15)
 #### Improvements

@@ -699,6 +699,16 @@ export class ActiveBox extends AbstractBox {
   }
 
   /**
+   * Sets the {@link module:boxes/AbstractBox.AbstractBox#$hostedComponent|$hostedComponent} border, based on the current
+   * {@link module:boxes/BoxBase.BoxBase BoxBase} of this box.
+   */
+  setHostedComponentBorder() {
+    // Don't draw border on components intended only to host animated gifs
+    if (this.$hostedComponent && !this.getCurrentContent()?.animatedGifFile)
+      super.setHostedComponentBorder();
+  }
+
+  /**
    * Builds a hidden `button` that will act as a accessible element associated to the canvas area
    * of this ActiveBox.
    * The button will be created only when `CanvasRenderingContext2D` has a method named `addHitRegion`.
