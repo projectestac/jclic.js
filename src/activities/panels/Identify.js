@@ -162,7 +162,7 @@ export class IdentifyPanel extends ActivityPanel {
           this.act.cellsToMatch++;
         else if (id === -1) {
           this.act.nonAssignedCells++;
-          bx.switchToAlt(this.ps);
+          bx.switchToAlt();
         }
       }
       this.bg.setVisible(true);
@@ -305,7 +305,7 @@ export class IdentifyPanel extends ActivityPanel {
               if (bx.idAss === 1 && (!this.act.useOrder || bx.idOrder === this.currentItem)) {
                 ok = true;
                 bx.idAss = -1;
-                if (bx.switchToAlt(this.ps))
+                if (bx.switchToAlt())
                   m = m || bx.playMedia(this.ps, delayedActions);
                 else
                   bx.clear();

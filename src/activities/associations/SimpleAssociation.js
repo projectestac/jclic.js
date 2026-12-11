@@ -443,7 +443,7 @@ export class SimpleAssociationPanel extends ActivityPanel {
                 bx1.idAss = -1;
                 bx2.idAss = -1;
                 if (this.act.abc['solvedPrimary']) {
-                  bx1.switchToAlt(this.ps);
+                  bx1.switchToAlt();
                   m = m || bx1.playMedia(this.ps, delayedActions);
                 } else {
                   if (clickOnBg0)

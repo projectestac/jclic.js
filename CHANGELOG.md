@@ -13,6 +13,7 @@
 - The `description` field of activities is now included in JSON exports.
 - Always check for 'null' before complex `Object` operations.
 - Remove unnecessary border in ActiveBox hosted components intended to house animated GIFs
+- Remove unnecessary parameters from calls to `ActiveBox.switchToAlt`.
 
 ### v2.3.2 (2026-10-15)
 #### Improvements

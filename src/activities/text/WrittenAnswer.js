@@ -232,7 +232,7 @@ export class WrittenAnswerPanel extends ActivityPanel {
         var bx = this.bgA.getActiveBox(i);
         if (bx.idAss === -1) {
           this.act.nonAssignedCells++;
-          bx.switchToAlt(this.ps);
+          bx.switchToAlt();
         }
       }
       this.bgA.setVisible(true);
@@ -415,7 +415,7 @@ export class WrittenAnswerPanel extends ActivityPanel {
             this.$textField.val(txCheck.substring(0, p));
 
           if (this.act.abc['solvedPrimary']) {
-            bx.switchToAlt(this.ps);
+            bx.switchToAlt();
             m = bx.playMedia(this.ps, delayedActions);
           } else
             bx.clear();

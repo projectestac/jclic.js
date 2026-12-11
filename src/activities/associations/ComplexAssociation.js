@@ -120,7 +120,7 @@ export class ComplexAssociationPanel extends SimpleAssociationPanel {
       this.bgA.cells.forEach(bx => {
         if (bx.idAss === -1) {
           this.act.nonAssignedCells++;
-          bx.switchToAlt(this.ps);
+          bx.switchToAlt();
         }
       });
     }
@@ -252,7 +252,7 @@ export class ComplexAssociationPanel extends SimpleAssociationPanel {
                 ok = true;
                 bx1.idAss = -1;
                 if (this.act.abc['solvedPrimary']) {
-                  bx1.switchToAlt(this.ps);
+                  bx1.switchToAlt();
                   m = m || bx1.playMedia(this.ps, delayedActions);
                 } else {
                   if (clickOnBg0)
