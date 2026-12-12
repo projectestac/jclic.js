@@ -272,6 +272,8 @@ export class Activity {
         case 'cells':
           // Read the [ActiveBagContent](ActiveBagContent.html) objects
           cellSet = new ActiveBagContent().setProperties($node, this.project.mediaBag);
+          // Force 'id' to be an own property of cellSet, not the default class attribute (defaults to 'primary').
+          cellSet.id = `${cellSet.id}`;
           // Valid ids:
           // - Panel activities: 'primary', 'secondary', solvedPrimary'
           // - TextPanel activities: 'acrossClues', 'downClues', 'answers'

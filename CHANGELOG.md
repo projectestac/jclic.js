@@ -14,6 +14,7 @@
 - Always check for 'null' before complex `Object` operations.
 - Remove unnecessary border in ActiveBox hosted components intended to house animated GIFs
 - Remove unnecessary parameters from calls to `ActiveBox.switchToAlt`.
+- Prevent certain `ActiveBagContent` objects from being serialized without the `id` field.
 
 ### v2.3.2 (2026-10-15)
 #### Improvements
