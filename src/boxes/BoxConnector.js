@@ -198,7 +198,7 @@ export class BoxConnector {
     if (this.arrow) {
       // Draws the arrow head
       const
-        beta = Math.atan2(this.origin.x - this.dest.x, this.dest.x - this.origin.x),
+        beta = Math.atan2(this.origin.y - this.dest.y, this.dest.x - this.origin.x),
         arp = new Point(this.dest.x - this.arrowLength * Math.cos(beta + this.arrowAngle),
           this.dest.y + this.arrowLength * Math.sin(beta + this.arrowAngle));
       this.ctx.beginPath();

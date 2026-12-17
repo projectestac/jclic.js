@@ -6,15 +6,16 @@
 - The `angle` attribute of `Gradient` is now taken into account when drawing gradients.
 - Added the optional [crossOrigin](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/crossOrigin) attribute in JClicPlayer `options` param to avoid tainted canvas errors in some contexts.
 - Updated peer dependencies
-- Improve documentation
+- Improved documentation
 
 #### Bug fixes
-- Avoid direct call to `getCSS` in `ActiveBagContent` objects without defined `style`.
+- Avoided direct call to `getCSS` in `ActiveBagContent` objects without defined `style`.
 - The `description` field of activities is now included in JSON exports.
 - Always check for 'null' before complex `Object` operations.
-- Remove unnecessary border in ActiveBox hosted components intended to house animated GIFs
-- Remove unnecessary parameters from calls to `ActiveBox.switchToAlt`.
-- Prevent certain `ActiveBagContent` objects from being serialized without the `id` field.
+- Removed unnecessary border in ActiveBox hosted components intended to house animated GIFs
+- Removed unnecessary parameters from calls to `ActiveBox.switchToAlt`.
+- Prevented certain `ActiveBagContent` objects from being serialized without the `id` field.
+- Corrected error in `BoxConnector` arrowhead calculation.
 
 ### v2.3.2 (2026-10-15)
 #### Improvements
