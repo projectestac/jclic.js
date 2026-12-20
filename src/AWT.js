@@ -871,6 +871,14 @@ export class Shape {
   }
 
   /**
+   * Clones this Shape
+   * @returns {module:AWT.Shape}
+   */
+  clone() {
+    return new Shape(this.pos.clone());
+  }
+
+  /**
    * Shifts the shape a specified amount in horizontal and vertical directions
    * @param {Point|Dimension} delta - The amount to shift the Shape
    * @returns {module:AWT.Shape}

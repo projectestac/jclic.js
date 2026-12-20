@@ -70,12 +70,13 @@ export class ActiveBoxGrid extends ActiveBoxBag {
     // Create all the [ActiveBox](ActiveBox.html) objects based on the
     // shapes provided by the [Shaper](Shaper.html)
     for (let i = 0; i < sh.nCells; i++) {
-      const
-        tmpSh = sh.getShape(i, r),
-        bx = new ActiveBox(this, container, boxBase, i, tmpSh.getBounds());
-      if (!sh.rectangularShapes)
-        bx.setShape(tmpSh);
-      this.addActiveBox(bx);
+      const tmpSh = sh.getShape(i, r);
+      if (tmpSh) {
+        const bx = new ActiveBox(this, container, boxBase, i, tmpSh.getBounds());
+        if (!sh.rectangularShapes)
+          bx.setShape(tmpSh);
+        this.addActiveBox(bx);
+      }
     }
 
     // If the Shaper has `remainder` (extra space), set the background box of this

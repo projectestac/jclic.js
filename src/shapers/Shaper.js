@@ -242,7 +242,7 @@ export class Shaper {
   getShape(n, rect) {
     if (!this.initiated)
       this.buildShapes();
-    if (n >= this.nCells || this.shapeData[n] === null)
+    if (n >= this.nCells || !this.shapeData[n])
       return null;
     return this.shapeData[n].getShape(rect);
   }
