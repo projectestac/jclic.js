@@ -379,6 +379,16 @@ export class BoxBag extends AbstractBox {
   }
 
   /**
+   * Overrides {@link module:boxes/AbstractBox.AbstractBox#setInactive} iterating over all the cells stored in this box bag.
+   * @override
+   * @param {boolean} newVal - Whether to set or unset the cells in "inactive" mode
+   */
+  setInactive(newVal) {
+    super.setInactive(newVal);
+    this.cells.forEach(bx => bx.setInactive(newVal));
+  }
+
+  /**
    * Overrides {@link module:boxes/AbstractBox.AbstractBox#setBounds} adjusting the position and size of all cells
    * @override
    * @param {(AWT.Rectangle|number)} rect - An AWT.Rectangle object, or the `x` coordinate of the
