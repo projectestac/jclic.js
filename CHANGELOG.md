@@ -18,6 +18,7 @@
 - Prevented certain `ActiveBagContent` objects from being serialized without the `id` field.
 - Corrected error in `BoxConnector` arrowhead calculation.
 - Implement missing `clone` in abstract `Shape`.
+- Force 'type' field in `Ellipse` and `Path` at build time.
 
 ### v2.3.2 (2026-10-15)
 #### Improvements

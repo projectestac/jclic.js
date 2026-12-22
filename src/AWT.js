@@ -501,7 +501,7 @@ export class Gradient {
    * @returns {string} - A string ready to be used as a value for the `linear-gradient` CSS attribute
    */
   getCss() {
-    let result = `linear-gradient(${(90 - this.angle )}deg, ${this.c1}, ${this.c2}`;
+    let result = `linear-gradient(${(90 - this.angle)}deg, ${this.c1}, ${this.c2}`;
     for (let i = 1; i < this.cycles; i++)
       result = `${result}, ${i % 2 > 0 ? this.c1 : this.c2}`;
     return `${result})`;
@@ -1035,12 +1035,6 @@ export class Shape {
    */
   setAttributes(data) {
     return Shape.buildShape(data);
-    /*
-    return setAttr(this, data, [
-      'type',
-      { key: 'pos', fn: Point },
-    ]);
-    */
   }
 
   /**
@@ -1326,6 +1320,7 @@ export class Ellipse extends Rectangle {
    */
   constructor(pos, dim, w, h) {
     super(pos, dim, w, h);
+    this.type = 'ellipse';
   }
 
   //
@@ -1429,6 +1424,7 @@ export class Path extends Shape {
     // Deep copy of the array of strokes
     if (strokes)
       this.setStrokes(strokes);
+    this.type = 'path';
   }
 
   setStrokes(strokes) {
