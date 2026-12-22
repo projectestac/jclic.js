@@ -1650,7 +1650,7 @@ export class PathStroke {
       else {
         this.points = [];
         for (let i = 0; i < points.length; i += 2)
-          this.points.push(new Point(points[i], points[i + 1]));
+          this.points.push(new Point(Number(points[i]), Number(points[i + 1])));
       }
     }
   }

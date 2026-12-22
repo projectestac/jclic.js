@@ -19,6 +19,7 @@
 - Corrected error in `BoxConnector` arrowhead calculation.
 - Implement missing `clone` in abstract `Shape`.
 - Force 'type' field in `Ellipse` and `Path` at build time.
+- Force `PathStroke` points to be always of type 'number'.
 
 ### v2.3.2 (2026-10-15)
 #### Improvements

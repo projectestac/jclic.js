@@ -2980,11 +2980,12 @@
       <shape>rectangle:0,0,360,270</shape>
      </enclosing>
      <shape comment="circle">ellipse:45,15,70,70</shape>
-     <shape comment="triangle">M:35,172|L:35,90|L:106,131|X</shape>
+     <shape comment="triangle">M:14,188|L:14,106|L:85,147|L:14,188</shape>
      <shape comment="rectangle">rectangle:268,20,48,137</shape>
-     <shape comment="ellipse">ellipse:150,190,130,60</shape>
-     <shape comment="pentagon">M:178,77|L:216,106|L:201,154|L:154,154|L:139,106|X</shape>
+     <shape comment="ellipse">ellipse:169,199,130,60</shape>
+     <shape comment="pentagon">M:183,17|L:221,46|L:206,94|L:159,94|L:144,46|L:183,17</shape>
      <shape comment="star">M:78,191|L:87,216|L:116,216|L:93,232|L:101,257|L:78,242|L:54,257|L:64,232|L:40,216|L:69,216|X</shape>
+     <shape comment="amb corbes">M:112,126|Q:104,91,220,115|B:259,122,245,168,225,182|Q:147,223,107,198|B:50,165,164,148,112,126|X</shape>
     </shaper>
    </cells>
    <scramble times="31" />
