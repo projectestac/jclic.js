@@ -654,13 +654,28 @@ export class Point {
   }
 
   /**
+   * Returns a new Point with its coordinates translated and adjusted to a new scale and rounded.
+   * @param {Rectangle} scale - Parameter that indicates an offset (pos) and a scale (dim) to be applied to the point coordinates. When it is `null`, only rounding is applied.
+   * @param {number=} digits - Number of decimal places to which the values should be rounded. The default is 4.
+   * @returns
+   */
+  scaleAndRound(scale, digits = 4) {
+    return new Point(
+      fx(scale ? ((this.x - scale.pos.x) / (scale.dim.width || 1)) : this.x, digits),
+      fx(scale ? ((this.y - scale.pos.y) / (scale.dim.height || 1)) : this.y, digits),
+    );
+  }
+
+  /**
    * Gets a object with the basic attributes needed to rebuild this instance excluding functions,
    * parent references, constants and also attributes retaining the default value.
    * The resulting object is commonly used to serialize elements in JSON format.
+   * @param {Rectangle=} scale - Optional parameter that indicates an offset (pos) and a scale (dim) to be applied to the point coordinates before serializing them.
    * @returns {object} - The resulting object, with minimal attributes
    */
-  getAttributes() {
-    return getAttr(this, ['x', 'y']);
+  getAttributes(scale = null) {
+    const obj = scale ? this.scaleAndRound(scale) : this;
+    return getAttr(obj, ['x', 'y']);
   }
 
   /**
@@ -779,6 +794,19 @@ export class Dimension {
     this.width = Number($xml.attr('width'));
     this.height = Number($xml.attr('height'));
     return this;
+  }
+
+  /**
+   * Returns a new Dimension with its values adjusted to a new scale and rounded.
+   * @param {Rectangle} scale - Parameter that indicates an offset (pos) and a scale (dim) to be applied to the point coordinates. When it is `null`, only rounding is applied.
+   * @param {number=} digits - Number of decimal places to which the values should be rounded. The default is 4.
+   * @returns
+   */
+  scaleAndRound(scale, digits = 4) {
+    return new Dimension(
+      fx(scale ? (this.width / (scale.dim.width || 1)) : this.width, digits),
+      fx(scale ? (this.height / (scale.dim.height || 1)) : this.height, digits),
+    );
   }
 
   /**
@@ -1273,10 +1301,14 @@ export class Rectangle extends Shape {
    * Gets a object with the basic attributes needed to rebuild this instance excluding functions,
    * parent references, constants and also attributes retaining the default value.
    * The resulting object is commonly used to serialize elements in JSON format.
+   * @param {Rectangle=} scale - Optional parameter that indicates an offset (pos) and a scale (dim) to be applied to the point coordinates before serializing them.
    * @returns {object} - The resulting object, with minimal attributes
    */
-  getAttributes() {
-    return getAttr(this, ['type', 'pos', 'dim']);
+  getAttributes(scale = null) {
+    const obj = scale
+      ? { ...this, pos: this.pos.scaleAndRound(scale), dim: this.dim.scaleAndRound(scale) }
+      : this;
+    return getAttr(obj, ['type', 'pos', 'dim']);
   }
 
   /**
@@ -1581,12 +1613,13 @@ export class Path extends Shape {
    * Gets a object with the basic attributes needed to rebuild this instance excluding functions,
    * parent references, constants and also attributes retaining the default value.
    * The resulting object is commonly used to serialize elements in JSON format.
+   * @param {Rectangle=} scale - Optional parameter that indicates an offset (pos) and a scale (dim) to be applied to the point coordinates before serializing them.
    * @returns {object} - The resulting object, with minimal attributes
    */
-  getAttributes() {
+  getAttributes(scale = null) {
     return {
       type: this.type,
-      strokes: this.strokes.map(s => s.getAttributes()).join('|'),
+      strokes: this.strokes.map(s => s.getAttributes(scale)).join('|'),
     };
   }
 
@@ -1800,10 +1833,16 @@ export class PathStroke {
    * Gets a object with the basic attributes needed to rebuild this instance excluding functions,
    * parent references, constants and also attributes retaining the default value.
    * The resulting object is commonly used to serialize elements in JSON format.
+   * @param {Rectangle=} scale - Optional parameter that indicates an offset (pos) and a scale (dim) to be applied to the point coordinates before serializing them.
    * @returns {object} - The resulting object, with minimal attributes
    */
-  getAttributes() {
-    return `${this.type}:${this.points ? this.points.map(p => `${fx(p.x)},${fx(p.y)}`).join(',') : ''}`;
+  getAttributes(scale = null) {
+    return `${this.type}:${this.points
+      ? this.points.map(p => {
+        p = p.scaleAndRound(scale);
+        return `${p.x},${p.y}`;
+      }).join(',')
+      : ''}`;
   }
 }
 

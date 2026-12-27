@@ -8,6 +8,7 @@
 - Updated peer dependencies
 - Improved documentation
 - Override `setInactive` in `BoxBag`
+- New method `scaleAndRound` added to `Point` and `Dimension`, useful for serializing complex shapes.
 
 #### Bug fixes
 - Avoided direct call to `getCSS` in `ActiveBagContent` objects without defined `style`.
