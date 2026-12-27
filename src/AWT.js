@@ -671,10 +671,11 @@ export class Point {
    * parent references, constants and also attributes retaining the default value.
    * The resulting object is commonly used to serialize elements in JSON format.
    * @param {Rectangle=} scale - Optional parameter that indicates an offset (pos) and a scale (dim) to be applied to the point coordinates before serializing them.
+   * @param {number=} digits - Optional parameter indicating the decimal precision of the numbers collected. Defaults to: 4.
    * @returns {object} - The resulting object, with minimal attributes
    */
-  getAttributes(scale = null) {
-    const obj = scale ? this.scaleAndRound(scale) : this;
+  getAttributes(scale = null, digits = 4) {
+    const obj = scale ? this.scaleAndRound(scale, digits) : this;
     return getAttr(obj, ['x', 'y']);
   }
 
@@ -1302,11 +1303,12 @@ export class Rectangle extends Shape {
    * parent references, constants and also attributes retaining the default value.
    * The resulting object is commonly used to serialize elements in JSON format.
    * @param {Rectangle=} scale - Optional parameter that indicates an offset (pos) and a scale (dim) to be applied to the point coordinates before serializing them.
+   * @param {number=} digits - Optional parameter indicating the decimal precision of the numbers collected. Defaults to: 4.
    * @returns {object} - The resulting object, with minimal attributes
    */
-  getAttributes(scale = null) {
+  getAttributes(scale = null, digits = 4) {
     const obj = scale
-      ? { ...this, pos: this.pos.scaleAndRound(scale), dim: this.dim.scaleAndRound(scale) }
+      ? { ...this, pos: this.pos.scaleAndRound(scale, digits), dim: this.dim.scaleAndRound(scale, digits) }
       : this;
     return getAttr(obj, ['type', 'pos', 'dim']);
   }
@@ -1614,12 +1616,13 @@ export class Path extends Shape {
    * parent references, constants and also attributes retaining the default value.
    * The resulting object is commonly used to serialize elements in JSON format.
    * @param {Rectangle=} scale - Optional parameter that indicates an offset (pos) and a scale (dim) to be applied to the point coordinates before serializing them.
+   * @param {number=} digits - Optional parameter indicating the decimal precision of the numbers collected. Defaults to: 4.
    * @returns {object} - The resulting object, with minimal attributes
    */
-  getAttributes(scale = null) {
+  getAttributes(scale = null, digits = 4) {
     return {
       type: this.type,
-      strokes: this.strokes.map(s => s.getAttributes(scale)).join('|'),
+      strokes: this.strokes.map(s => s.getAttributes(scale, digits)).join('|'),
     };
   }
 
@@ -1834,12 +1837,13 @@ export class PathStroke {
    * parent references, constants and also attributes retaining the default value.
    * The resulting object is commonly used to serialize elements in JSON format.
    * @param {Rectangle=} scale - Optional parameter that indicates an offset (pos) and a scale (dim) to be applied to the point coordinates before serializing them.
+   * @param {number=} digits - Optional parameter indicating the decimal precision of the numbers collected. Defaults to: 4.
    * @returns {object} - The resulting object, with minimal attributes
    */
-  getAttributes(scale = null) {
+  getAttributes(scale = null, digits = 4) {
     return `${this.type}:${this.points
       ? this.points.map(p => {
-        p = p.scaleAndRound(scale);
+        p = p.scaleAndRound(scale, digits);
         return `${p.x},${p.y}`;
       }).join(',')
       : ''}`;
