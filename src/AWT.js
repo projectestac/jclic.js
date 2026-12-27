@@ -1092,6 +1092,11 @@ Object.assign(Shape.prototype, {
    * @name module:AWT.Shape#pos
    * @type {module:AWT.Point} */
   pos: new Point(),
+  /**
+   * An optional comment associated to this shape
+   * @name module:AWT.Shape#comment
+   * @type {string} */
+  comment: '',
 });
 
 /**
@@ -1310,7 +1315,7 @@ export class Rectangle extends Shape {
     const obj = scale
       ? { ...this, pos: this.pos.scaleAndRound(scale, digits), dim: this.dim.scaleAndRound(scale, digits) }
       : this;
-    return getAttr(obj, ['type', 'pos', 'dim']);
+    return getAttr(obj, ['type', 'pos', 'dim', 'comment']);
   }
 
   /**
@@ -1323,6 +1328,7 @@ export class Rectangle extends Shape {
       'type',
       { key: 'pos', fn: Point },
       { key: 'dim', fn: Dimension },
+      'comment',
     ]);
   }
 }
@@ -1620,10 +1626,13 @@ export class Path extends Shape {
    * @returns {object} - The resulting object, with minimal attributes
    */
   getAttributes(scale = null, digits = 4) {
-    return {
+    const result = {
       type: this.type,
       strokes: this.strokes.map(s => s.getAttributes(scale, digits)).join('|'),
     };
+    if (this.comment)
+      result.comment = this.comment;
+    return result;
   }
 
   /**

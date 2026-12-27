@@ -9,6 +9,7 @@
 - Improved documentation
 - Override `setInactive` in `BoxBag`
 - New method `scaleAndRound` added to `Point` and `Dimension`, useful for serializing complex shapes.
+- The optional 'comment' attribute of shapes, used in legacy JClic projects, is now loaded and serialized.
 
 #### Bug fixes
 - Avoided direct call to `getCSS` in `ActiveBagContent` objects without defined `style`.

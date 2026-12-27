@@ -179,7 +179,11 @@ export class Shaper {
       }
     });
 
-    return !result && shd.length > 0 ? new Path(shd) : result;
+    result = !result && shd.length > 0 ? new Path(shd) : result;
+    const comment = xml.getAttribute('comment');
+    if (comment)
+      result.comment = comment;
+    return result;
   }
 
   /**
