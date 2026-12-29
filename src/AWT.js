@@ -742,7 +742,7 @@ export class Point {
    * @returns {number} - The distance between the two points.
    */
   distanceTo(point) {
-    return Math.sqrt(Math.pow(this.x - point.x, 2), Math.pow(this.y - point.y, 2));
+    return Math.sqrt(Math.pow(this.x - point.x, 2) + Math.pow(this.y - point.y, 2));
   }
 
   /**

@@ -22,6 +22,7 @@
 - Implement missing `clone` in abstract `Shape`.
 - Force 'type' field in `Ellipse` and `Path` at build time.
 - Force `PathStroke` points to be always of type 'number'.
+- Fixed error in `Point.distanceTo` calculation.
 
 ### v2.3.2 (2026-10-15)
 #### Improvements
